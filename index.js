@@ -55,11 +55,13 @@ document.addEventListener('DOMContentLoaded', () => {
         // API-Aufruf ausführen
         getResponse(params)
             .then(response => {
-                responseField.innerHTML = `<pre>${response}</pre>`;
+                const pre = document.createElement('pre');
+                pre.textContent = response;
+                responseField.replaceChildren(pre);
                 copyButton.disabled = false; // Kopieren aktivieren
             })
             .catch(error => {
-                responseField.innerHTML = `<p>Fehler: ${error.message}</p>`;
+                responseField.textContent = `Fehler: ${error.message}`;
                 copyButton.disabled = true; // Kopieren deaktivieren
             });
     });
